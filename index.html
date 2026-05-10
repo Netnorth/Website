@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Belajar JS - W3Schools Style</title>
+    <link rel="stylesheet" href="color.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Cek Kelulusan</h2>
+    <p>Masukkan nilai ujian Anda:</p>
+    
+    <input type="number" id="inputNilai" placeholder="Contoh: 85">
+    <button onclick="hitungHasil()">Cek Status</button>
+
+    <div id="output">
+        <p id="teksHasil"></p>
+    </div>
+</div>
+
+<script>
+    function hitungHasil() {
+        let nilaiSiswa = document.getElementById("inputNilai").value;
+        const batasLulus = 75;
+        let status;
+
+        if (nilaiSiswa > batasLulus) {
+            status = "SELAMAT! Anda dinyatakan LULUS.";
+        } else {
+            status = "MAAF! Anda TIDAK LULUS. Tetap semangat!";
+        }
+
+        let boxOutput = document.getElementById("output");
+        let teksHasil = document.getElementById("teksHasil");
+        
+        boxOutput.style.display = "block";
+        teksHasil.innerHTML = "<b>Hasil:</b> " + status + "<br> (Nilai Anda: " + nilaiSiswa + ")";
+    }
+</script>
+
+</body>
+</html>
